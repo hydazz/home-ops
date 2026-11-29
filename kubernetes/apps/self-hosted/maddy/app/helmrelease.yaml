@@ -24,6 +24,7 @@ spec:
               IMAP_PORT: &imapPort 143
               MADDY_DOMAIN: hyde.services
               MADDY_HOSTNAME: mail.hyde.services
+              METRICS_PORT: &metricsPort 9749
               SMTP_PORT: &smtpPort 25
               SUBMISSIONS_PORT: &submissionsPort 465
               SUBMISSION_PORT: &submissionPort 587
@@ -54,6 +55,7 @@ spec:
         fsGroupChangePolicy: OnRootMismatch
     service:
       app:
+        forceRename: "{{ .Release.Name }}"
         type: LoadBalancer
         annotations:
           external-dns.kubernetes.io/hostname: mail.hyde.services
@@ -70,6 +72,16 @@ spec:
             port: *imapPort
           imaps:
             port: *imapsPort
+      metrics:
+        ports:
+          metrics:
+            port: *metricsPort
+    serviceMonitor:
+      app:
+        service:
+          identifier: metrics
+        endpoints:
+          - port: metrics
     persistence:
       data:
         existingClaim: "{{ .Release.Name }}"
