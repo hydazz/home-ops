@@ -16,3 +16,20 @@ spec:
   metricRelabelings:
     - targetLabel: service
       replacement: blackbox-exporter-lan
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/monitoring.coreos.com/probe_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: lan-s3
+spec:
+  module: tcp_connect
+  prober:
+    url: blackbox-exporter-lan.o11y.svc.cluster.local:9115
+  targets:
+    staticConfig:
+      static:
+        - 192.168.3.3:9000
+  metricRelabelings:
+    - targetLabel: service
+      replacement: blackbox-exporter-lan
