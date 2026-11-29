@@ -12,8 +12,24 @@ spec:
   values:
     controllers:
       wordpress:
+        type: statefulset
         annotations:
           reloader.stakater.com/auto: "true"
+        statefulset:
+          volumeClaimTemplates:
+            - name: data
+              accessMode: ReadWriteOnce
+              size: 5Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
+              globalMounts:
+                - path: /var/www/html/wp-content
+                  subPath: wp-content
+                - path: /persistent
+                  subPath: persistent
         initContainers:
           wordpress-init:
             image: &image
@@ -112,13 +128,6 @@ spec:
             pm.process_idle_timeout = 15s
             request_terminate_timeout = 300s
     persistence:
-      data:
-        existingClaim: "{{ .Release.Name }}"
-        globalMounts:
-          - path: /var/www/html/wp-content
-            subPath: wp-content
-          - path: /persistent
-            subPath: persistent
       config-file:
         type: configMap
         identifier: config

@@ -12,8 +12,21 @@ spec:
   values:
     controllers:
       nextcloud:
+        type: statefulset
         annotations:
           reloader.stakater.com/auto: "true"
+        statefulset:
+          volumeClaimTemplates:
+            - name: data
+              accessMode: ReadWriteOnce
+              size: 5Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
+              globalMounts:
+                - path: /var/www/html
         initContainers:
           copy-config:
             image: &image
@@ -149,10 +162,6 @@ spec:
             RemoteIPHeader X-Forwarded-For
             RemoteIPInternalProxy 10.42.0.0/16
     persistence:
-      data:
-        existingClaim: "{{ .Release.Name }}"
-        globalMounts:
-          - path: /var/www/html
       alex-nfs:
         type: nfs
         server: 192.168.42.20
