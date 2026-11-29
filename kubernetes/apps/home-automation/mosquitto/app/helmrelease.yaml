@@ -12,6 +12,19 @@ spec:
   values:
     controllers:
       mosquitto:
+        type: statefulset
+        statefulset:
+          volumeClaimTemplates:
+            - name: data
+              accessMode: ReadWriteOnce
+              size: 5Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
+              globalMounts:
+                - path: /config
         containers:
           app:
             image:
@@ -68,8 +81,6 @@ spec:
             persistence true
             persistence_location /config
     persistence:
-      config:
-        existingClaim: "{{ .Release.Name }}"
       config-file:
         type: configMap
         identifier: config

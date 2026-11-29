@@ -6,12 +6,13 @@ metadata:
   name: mosquitto
 spec:
   components:
-    - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/statefulset
   interval: 1h
   path: ./kubernetes/apps/home-automation/mosquitto/app
   postBuild:
     substitute:
       APP: mosquitto
+      KOPIUR_CLAIM: data
   prune: true
   sourceRef:
     kind: GitRepository
