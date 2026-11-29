@@ -12,8 +12,21 @@ spec:
   values:
     controllers:
       crowdsec-web-ui:
+        type: statefulset
         annotations:
           reloader.stakater.com/auto: "true"
+        statefulset:
+          volumeClaimTemplates:
+            - name: data
+              accessMode: ReadWriteOnce
+              size: 1Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
+              globalMounts:
+                - path: /app/data
         initContainers:
           # Registers this pod as a LAPI machine the same way the agents do. LAPI refuses to
           # re-register an existing name, so the credentials file is kept for the pod's lifetime.
@@ -95,10 +108,6 @@ spec:
           - name: envoy-internal
             namespace: network
     persistence:
-      data:
-        existingClaim: "{{ .Release.Name }}"
-        globalMounts:
-          - path: /app/data
       credentials:
         type: emptyDir
       # cscli needs a writable data dir

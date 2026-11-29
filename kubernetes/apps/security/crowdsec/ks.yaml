@@ -42,7 +42,7 @@ metadata:
   name: crowdsec-web-ui
 spec:
   components:
-    - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/statefulset
   dependsOn:
     - name: crowdsec
   interval: 1h
@@ -50,6 +50,7 @@ spec:
   postBuild:
     substitute:
       APP: crowdsec-web-ui
+      KOPIUR_CLAIM: data
       KOPIUR_CAPACITY: 1Gi
   prune: true
   sourceRef:

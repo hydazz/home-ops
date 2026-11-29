@@ -7,7 +7,7 @@ metadata:
 spec:
   components:
     - ../../../../components/zeroscaler
-    - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/statefulset
   dependsOn:
     - name: multus-networks
       namespace: kube-system
@@ -16,6 +16,7 @@ spec:
   postBuild:
     substitute:
       APP: qbittorrent
+      CONTROLLER: StatefulSet
   prune: true
   sourceRef:
     kind: GitRepository
