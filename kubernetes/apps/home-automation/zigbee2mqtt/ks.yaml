@@ -6,7 +6,7 @@ metadata:
   name: zigbee2mqtt
 spec:
   components:
-    - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/statefulset
   dependsOn:
     - name: mosquitto
     - name: generic-device-plugin
