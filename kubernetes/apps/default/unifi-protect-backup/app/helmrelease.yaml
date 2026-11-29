@@ -12,8 +12,19 @@ spec:
   values:
     controllers:
       unifi-protect-backup:
+        type: statefulset
         annotations:
           reloader.stakater.com/auto: "true"
+        statefulset:
+          volumeClaimTemplates:
+            - name: config
+              accessMode: ReadWriteOnce
+              size: 5Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
         containers:
           app:
             image:
@@ -64,8 +75,6 @@ spec:
             endpoint = https://ff6f87cc1940578fbe957a7b39b0ae72.r2.cloudflarestorage.com
             env_auth = true
     persistence:
-      config:
-        existingClaim: "{{ .Release.Name }}"
       config-file:
         type: configMap
         identifier: config

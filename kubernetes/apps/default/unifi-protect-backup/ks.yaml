@@ -6,7 +6,7 @@ metadata:
   name: unifi-protect-backup
 spec:
   components:
-    - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/statefulset
   interval: 1h
   path: ./kubernetes/apps/default/unifi-protect-backup/app
   postBuild:

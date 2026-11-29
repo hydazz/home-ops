@@ -6,7 +6,7 @@ metadata:
   name: esphome
 spec:
   components:
-    - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/statefulset
   dependsOn:
     - name: multus-networks
       namespace: kube-system
