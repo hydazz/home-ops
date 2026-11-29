@@ -7,12 +7,13 @@ metadata:
 spec:
   components:
     - ../../../../components/zeroscaler
-    - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/statefulset
   interval: 1h
   path: ./kubernetes/apps/media/radarr/app
   postBuild:
     substitute:
       APP: radarr
+      CONTROLLER: StatefulSet
   prune: true
   sourceRef:
     kind: GitRepository
@@ -28,12 +29,13 @@ metadata:
 spec:
   components:
     - ../../../../components/zeroscaler
-    - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/statefulset
   interval: 1h
   path: ./kubernetes/apps/media/radarr/3d
   postBuild:
     substitute:
       APP: radarr-3d
+      CONTROLLER: StatefulSet
   prune: true
   sourceRef:
     kind: GitRepository
