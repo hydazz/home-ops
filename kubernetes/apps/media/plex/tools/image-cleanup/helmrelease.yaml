@@ -59,6 +59,6 @@ spec:
       config:
         type: emptyDir
       plex-config:
-        existingClaim: plex
+        existingClaim: config-plex-0
         globalMounts:
           - path: /data
