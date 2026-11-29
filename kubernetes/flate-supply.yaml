@@ -1,0 +1,61 @@
+---
+# Stand-ins for the SOPS values flate can't read. Flux doesn't read this file.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: network
+stringData:
+  D_BBPC: bbpc.example
+  D_HCA: hca.example
+  D_LMVCA: lmvca.example
+  D_SN: sn.example
+  D_TACA: taca.example
+  D_TAN: tan.example
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: self-hosted
+stringData:
+  D_BBPC: bbpc.example
+  D_HCA: hca.example
+  D_LMVCA: lmvca.example
+  D_SN: sn.example
+  D_TACA: taca.example
+  D_TAN: tan.example
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: storage
+stringData:
+  D_BBPC: bbpc.example
+  D_HCA: hca.example
+  D_LMVCA: lmvca.example
+  D_SN: sn.example
+  D_TACA: taca.example
+  D_TAN: tan.example
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: websites
+stringData:
+  D_BBPC: bbpc.example
+  D_HCA: hca.example
+  D_LMVCA: lmvca.example
+  D_SN: sn.example
+  D_TACA: taca.example
+  D_TAN: tan.example
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: nextcloud-business-values
+  namespace: storage
+stringData:
+  values.yaml: "{}"

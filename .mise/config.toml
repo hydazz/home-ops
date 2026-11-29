@@ -3,6 +3,7 @@ monorepo_root = true
 
 [env]
 FLATE_PATH = '{{config_root}}/kubernetes/apps'
+FLATE_SUPPLY = '{{config_root}}/kubernetes/flate-supply.yaml'
 KUBECONFIG = "{{config_root}}/kubeconfig"
 MINIJINJA_CONFIG_FILE = "{{config_root}}/.minijinja.toml"
 TALOSCONFIG = "{{config_root}}/talosconfig"
