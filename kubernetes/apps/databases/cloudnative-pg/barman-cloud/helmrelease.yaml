@@ -9,3 +9,5 @@ spec:
     kind: OCIRepository
     name: plugin-barman-cloud
   interval: 1h
+  values:
+    replicaCount: 2
