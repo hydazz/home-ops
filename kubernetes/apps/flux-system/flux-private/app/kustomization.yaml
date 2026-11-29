@@ -5,3 +5,4 @@ kind: Kustomization
 resources:
   - ./externalsecret.yaml
   - ./gitrepository.yaml
+  - ./private-apps.yaml
