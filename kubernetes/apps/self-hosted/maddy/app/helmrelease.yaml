@@ -12,8 +12,19 @@ spec:
   values:
     controllers:
       maddy:
+        type: statefulset
         annotations:
           reloader.stakater.com/auto: "true"
+        statefulset:
+          volumeClaimTemplates:
+            - name: data
+              accessMode: ReadWriteOnce
+              size: 5Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
         containers:
           app:
             image:
@@ -83,8 +94,6 @@ spec:
         endpoints:
           - port: metrics
     persistence:
-      data:
-        existingClaim: "{{ .Release.Name }}"
       config-file:
         type: configMap
         name: maddy-configmap

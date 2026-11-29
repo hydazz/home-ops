@@ -6,12 +6,13 @@ metadata:
   name: nginx-hs
 spec:
   components:
-    - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/statefulset
   interval: 1h
   path: ./kubernetes/apps/websites/nginx-hs/app
   postBuild:
     substitute:
       APP: nginx-hs
+      KOPIUR_CLAIM: data
   prune: true
   sourceRef:
     kind: GitRepository

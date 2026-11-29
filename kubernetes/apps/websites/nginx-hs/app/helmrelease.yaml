@@ -12,6 +12,19 @@ spec:
   values:
     controllers:
       nginx:
+        type: statefulset
+        statefulset:
+          volumeClaimTemplates:
+            - name: data
+              accessMode: ReadWriteOnce
+              size: 5Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
+              globalMounts:
+                - path: /var/www/html
         containers:
           app:
             image:
@@ -74,10 +87,6 @@ spec:
                 }
             }
     persistence:
-      data:
-        existingClaim: "{{ .Release.Name }}"
-        globalMounts:
-          - path: /var/www/html
       config:
         type: configMap
         identifier: config

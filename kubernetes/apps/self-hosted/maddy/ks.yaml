@@ -6,12 +6,13 @@ metadata:
   name: maddy
 spec:
   components:
-    - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/statefulset
   interval: 1h
   path: ./kubernetes/apps/self-hosted/maddy/app
   postBuild:
     substitute:
       APP: maddy
+      KOPIUR_CLAIM: data
     substituteFrom:
       - kind: Secret
         name: cluster-secrets

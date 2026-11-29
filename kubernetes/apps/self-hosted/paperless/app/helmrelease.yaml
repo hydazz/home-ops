@@ -12,8 +12,22 @@ spec:
   values:
     controllers:
       paperless:
+        type: statefulset
         annotations:
           reloader.stakater.com/auto: "true"
+        statefulset:
+          volumeClaimTemplates:
+            - name: config
+              accessMode: ReadWriteOnce
+              size: 5Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
+              advancedMounts:
+                app:
+                  - path: /usr/src/paperless/data
         containers:
           app:
             image:
@@ -112,12 +126,6 @@ spec:
           - name: envoy-cloudflare
             namespace: network
     persistence:
-      config:
-        existingClaim: "{{ .Release.Name }}"
-        advancedMounts:
-          paperless:
-            app:
-              - path: /usr/src/paperless/data
       media:
         type: nfs
         server: 192.168.42.20
