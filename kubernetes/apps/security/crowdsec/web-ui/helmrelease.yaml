@@ -29,7 +29,8 @@ spec:
                 - path: /app/data
         initContainers:
           # Registers this pod as a LAPI machine the same way the agents do. LAPI refuses to
-          # re-register an existing name, so the credentials file is kept for the pod's lifetime.
+          # re-register an existing name, so the machine is named after the pod's UID (a StatefulSet
+          # reuses pod names) and the credentials file is kept for the pod's lifetime.
           register:
             image:
               repository: docker.io/crowdsecurity/crowdsec
@@ -39,14 +40,14 @@ spec:
               - -ec
               - |-
                 [ -s /credentials/lapi.yaml ] || cscli -c /staging/etc/crowdsec/config.yaml lapi register \
-                  --machine "$POD_NAME" --url "$LAPI_URL" --token "$REGISTRATION_TOKEN" --file /credentials/lapi.yaml
+                  --machine "$MACHINE_ID" --url "$LAPI_URL" --token "$REGISTRATION_TOKEN" --file /credentials/lapi.yaml
                 yq -r .password /credentials/lapi.yaml > /credentials/password
             env:
               LAPI_URL: &lapi http://crowdsec-service.security.svc.cluster.local:8080
-              POD_NAME: &podName
+              MACHINE_ID: &machineId
                 valueFrom:
                   fieldRef:
-                    fieldPath: metadata.name
+                    fieldPath: metadata.uid
               REGISTRATION_TOKEN:
                 valueFrom:
                   secretKeyRef:
@@ -64,7 +65,7 @@ spec:
             env:
               CONFIG_AUTH_ENABLED: "false"
               CONFIG_INSTANCE_LAPI_AUTH_PASSWORD_FILE: /credentials/password
-              CONFIG_INSTANCE_LAPI_AUTH_USERNAME: *podName
+              CONFIG_INSTANCE_LAPI_AUTH_USERNAME: *machineId
               CONFIG_INSTANCE_LAPI_URL: *lapi
               CONFIG_INSTANCE_METRICS_0_NAME: LAPI
               CONFIG_INSTANCE_METRICS_0_URL: http://crowdsec-service.security.svc.cluster.local:6060/metrics
