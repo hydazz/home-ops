@@ -24,7 +24,7 @@ env:
   # renovate: datasource=custom.talos-factory depName=siderolabs/talos
   TALOS_VERSION: v1.15.0-beta.1
   # renovate: datasource=github-releases depName=jdx/jactionlint
-  JACTIONLINT_VERSION: v2.6.0
+  JACTIONLINT_VERSION: v2.7.0
 
 jobs:
   image-pull-extract:
