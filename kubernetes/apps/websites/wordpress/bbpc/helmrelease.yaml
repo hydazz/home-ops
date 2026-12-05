@@ -34,7 +34,7 @@ spec:
           wordpress-init:
             image: &image
               repository: ghcr.io/hydazz/wordpress
-              tag: 7.1.5@sha256:9aba15d71004114341d901a63c7cfd64a2a0437f188f42a78351f86562ed4ddb
+              tag: 7.1.5@sha256:6bc8a113706f6410d461d9be7989088d9c8ba793a4f0a6e54a9da11d4a2eec64
             command:
               - sh
               - -c
