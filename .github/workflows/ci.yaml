@@ -52,10 +52,10 @@ jobs:
         id: extract
         env:
           MISE_GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
         run: |
-          echo 'images<<EOF' >> $GITHUB_OUTPUT
-          mise exec "aqua:home-operations/flate@${FLATE_VERSION}" -- flate diff images -o json >> $GITHUB_OUTPUT
-          echo 'EOF' >> $GITHUB_OUTPUT
+          images=$(mise exec "aqua:home-operations/flate@${FLATE_VERSION}" -- flate diff images -o json | jq -ce 'select(type == "array")')
+          printf 'images=%s\n' "$images" >> "$GITHUB_OUTPUT"
 
   image-pull:
     if: >-
