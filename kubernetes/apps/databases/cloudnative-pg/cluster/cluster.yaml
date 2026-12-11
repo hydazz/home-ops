@@ -7,7 +7,7 @@ metadata:
   annotations:
     cnpg.io/skipEmptyWalArchiveCheck: "enabled"
 spec:
-  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-standard-bookworm@sha256:4eae19c85f20f9ad1457b25f0dfeabef8673e67a96a6fa37ef91e6af343d6631
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-standard-bookworm@sha256:64a809170a15bc779b5627326871719108ce50e7b766cea2f072ee80afe39fc9
   instances: 3
   storage:
     size: 16Gi
