@@ -8,6 +8,11 @@ spec:
     kind: OCIRepository
     name: konflate
   interval: 1h
+  valuesFrom:
+    - kind: ConfigMap
+      name: flate-supply
+      valuesKey: flate-supply.yaml
+      targetPath: config.supply
   values:
     config:
       repo: github://hydazz/home-ops
