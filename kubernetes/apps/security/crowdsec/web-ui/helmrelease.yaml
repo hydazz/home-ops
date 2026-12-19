@@ -61,7 +61,7 @@ spec:
           app:
             image:
               repository: ghcr.io/theduffman85/crowdsec-web-ui
-              tag: 2026.12.9@sha256:2145cf78239cfb216ae10ee0a548685c3571032313fe29cd3ff24ca165ebcd6f
+              tag: 2026.12.10@sha256:c5253a285ee6794f699d7a3620857c2462a2db4bddafbc1b19e0c7697bb85653
             env:
               CONFIG_AUTH_ENABLED: "false"
               CONFIG_INSTANCE_LAPI_AUTH_PASSWORD_FILE: /credentials/password
