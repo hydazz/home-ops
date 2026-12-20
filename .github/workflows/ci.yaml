@@ -23,8 +23,8 @@ env:
   MINIJINJA_VERSION: "3.1.0"
   # renovate: datasource=custom.talos-factory depName=siderolabs/talos
   TALOS_VERSION: v1.15.0-beta.1
-  # renovate: datasource=github-releases depName=jdx/jactionlint
-  JACTIONLINT_VERSION: v2.7.1
+  # renovate: datasource=github-releases depName=jdx/arbitre
+  ARBITRE_VERSION: v3.1.0
 
 jobs:
   image-pull-extract:
@@ -152,7 +152,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           MISE_GITHUB_TOKEN: ${{ github.token }}
-        run: mise exec "jactionlint@${JACTIONLINT_VERSION}" -- jactionlint --online --shellcheck= --format github
+        run: mise exec "arbitre@${ARBITRE_VERSION}" -- arbitre --online --shellcheck= --format github
 
   status:
     if: ${{ !cancelled() }}
