@@ -1,0 +1,103 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: crowdsec-cilium-bouncer
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: crowdsec-cilium-bouncer
+  interval: 1h
+  values:
+    controllers:
+      crowdsec-cilium-bouncer:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        strategy: Recreate
+        containers:
+          app:
+            image:
+              repository: ghcr.io/hydazz/crowdsec-cilium-bouncer
+              tag: 0.1.0@sha256:ad9b45ae1ab7162f877d816520dedc0f30a07ab7337ba6d490adab99767cd57d
+            env:
+              CROWDSEC_URL: http://crowdsec-service:8080
+              CROWDSEC_BOUNCER_API_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: crowdsec-secret
+                    key: BOUNCER_KEY_cilium
+            probes:
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /healthz
+                    port: &port 8080
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /readyz
+                    port: *port
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: ["ALL"] }
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
+              limits:
+                memory: 128Mi
+    defaultPodOptions:
+      automountServiceAccountToken: true
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+    rbac:
+      roles:
+        groups:
+          type: ClusterRole
+          rules:
+            - apiGroups: ["cilium.io"]
+              resources: ["ciliumcidrgroups"]
+              resourceNames:
+                - crowdsec-00
+                - crowdsec-01
+                - crowdsec-02
+                - crowdsec-03
+                - crowdsec-04
+                - crowdsec-05
+                - crowdsec-06
+                - crowdsec-07
+                - crowdsec-08
+                - crowdsec-09
+                - crowdsec-10
+                - crowdsec-11
+                - crowdsec-12
+                - crowdsec-13
+                - crowdsec-14
+                - crowdsec-15
+              verbs: ["get", "create", "patch"]
+      bindings:
+        groups:
+          type: ClusterRoleBinding
+          roleRef:
+            identifier: groups
+          subjects:
+            - identifier: crowdsec-cilium-bouncer
+    service:
+      app:
+        ports:
+          http:
+            port: *port
+    serviceMonitor:
+      app:
+        endpoints:
+          - port: http
