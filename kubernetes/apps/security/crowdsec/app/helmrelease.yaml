@@ -25,6 +25,24 @@ spec:
         registrationTokenKey: REGISTRATION_TOKEN
     config:
       parsers:
+        s01-parse:
+          maddy-auth.yaml: |-
+            name: hydaz/maddy-auth
+            description: Parse failed IMAP and submission logins
+            filter: >-
+              evt.Parsed.program == 'maddy' &&
+              evt.Parsed.message matches '^(imap|imap/sasl|submission/sasl): authentication failed\t'
+            onsuccess: next_stage
+            grok:
+              expression: JsonExtract(Split(evt.Parsed.message, "\t")[1], "src_ip")
+              pattern: '^\[?%{IP:client_ip}\]?:[0-9]+$'
+            statics:
+              - meta: source_ip
+                expression: evt.Parsed.client_ip
+              - meta: service
+                value: maddy
+              - meta: log_type
+                value: maddy_auth_failed
         s02-enrich:
           envoy-418-whitelist.yaml: |-
             name: hydaz/envoy-418-whitelist
@@ -42,6 +60,19 @@ spec:
               reason: "legitimate wordpress api call"
               expression:
                 - "evt.Meta.http_path contains '/wp-json/wp/v2/posts' && evt.Meta.http_path contains 'context=edit' && evt.Meta.http_status == '200'"
+      scenarios:
+        maddy-bf.yaml: |-
+          type: leaky
+          name: hydaz/maddy-bf
+          description: Detect repeated failed logins across IMAP and submission
+          filter: evt.Meta.log_type == 'maddy_auth_failed'
+          groupby: evt.Meta.source_ip
+          capacity: 10
+          leakspeed: 30s
+          blackhole: 5m
+          labels:
+            service: maddy
+            remediation: true
       config.yaml.local: |-
         api:
           server:
@@ -112,6 +143,11 @@ spec:
           selector: gateway.envoyproxy.io/owning-gateway-name in (envoy-cloudflare,envoy-external)
           labels:
             type: envoy
+        - source: kubernetes
+          namespace: self-hosted
+          selector: app.kubernetes.io/name=maddy
+          labels:
+            type: maddy
       env:
         - name: COLLECTIONS
           value: >-
