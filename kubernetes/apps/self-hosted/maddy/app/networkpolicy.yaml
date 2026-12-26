@@ -1,0 +1,24 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/cilium.io/ciliumnetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: crowdsec-mail
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: maddy
+  enableDefaultDeny:
+    ingress: false
+  ingressDeny:
+    - fromCIDRSet:
+        - cidrGroupSelector:
+            matchLabels:
+              app.kubernetes.io/managed-by: crowdsec-cilium-bouncer
+      # Leave inbound SMTP delivery on port 25 open even for shared blocklists.
+      toPorts:
+        - ports:
+            - { port: "143", protocol: TCP }
+            - { port: "465", protocol: TCP }
+            - { port: "587", protocol: TCP }
+            - { port: "993", protocol: TCP }
