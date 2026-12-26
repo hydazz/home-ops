@@ -9,6 +9,9 @@ spec:
     kind: OCIRepository
     name: spegel
   interval: 1h
+  upgrade:
+    # Bootstrap Helm still owns part of the init container that Flux must remove.
+    serverSideApply: disabled
   values:
     service:
       registry:
