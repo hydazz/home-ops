@@ -10,7 +10,11 @@ spec:
     name: spegel
   interval: 1h
   values:
+    service:
+      registry:
+        nodePort: 30020
     serviceMonitor:
       enabled: true
     spegel:
+      containerdMirrorAdd: false
       containerdRegistryConfigPath: /etc/cri/conf.d/hosts
