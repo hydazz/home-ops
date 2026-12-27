@@ -120,6 +120,12 @@ spec:
         type: nfs
         server: 192.168.42.20
         path: /mnt/Slow/Media/Immich
+      server-cache:
+        existingClaim: "{{ .Release.Name }}-server-cache"
+        advancedMounts:
+          immich:
+            app:
+              - path: /cache
       machine-learning-cache:
         existingClaim: "{{ .Release.Name }}-cache"
         advancedMounts:
