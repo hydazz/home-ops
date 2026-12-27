@@ -16,7 +16,7 @@ spec:
           app:
             image:
               repository: docker.io/library/phpmyadmin
-              tag: 5.2.3@sha256:71ef851deb993e6afa458affe78990e7326cd5fdd5fae2d283121a0d5d26fc65
+              tag: 5.2.3@sha256:f56eda31dc741a8e2e785ca74afc825e368f1f6dc4ee2f85e70e69c47de5f0c1
             env:
               PMA_ABSOLUTE_URI: https://phpmyadmin.hyde.services
               PMA_HOST: mariadb-primary.databases.svc.cluster.local
