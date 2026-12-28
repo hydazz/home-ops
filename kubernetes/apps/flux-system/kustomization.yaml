@@ -7,6 +7,5 @@ components:
 resources:
   - ./flux-instance/ks.yaml
   - ./flux-operator/ks.yaml
-  - ./flux-private/ks.yaml
   - ./konflate/ks.yaml
   - ./namespace.yaml
