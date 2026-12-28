@@ -32,7 +32,7 @@ jobs:
           private-key: ${{ steps.load-secrets.outputs.GITHUB_BOT_APP_PRIVATE_KEY }}
           permission-contents: write
 
-      - name: Get Previous Tag and Determine Next Tag
+      - name: Next Tag
         id: determine-next-tag
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:

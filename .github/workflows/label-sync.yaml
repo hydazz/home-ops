@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   main:
-    name: Label Sync - Sync Labels
+    name: Sync Labels
     runs-on: ubuntu-latest
     permissions:
       contents: read

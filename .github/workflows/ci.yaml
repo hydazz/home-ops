@@ -29,7 +29,7 @@ env:
 jobs:
   image-pull-extract:
     if: ${{ github.event_name == 'pull_request' }}
-    name: Image Pull - Extract Images
+    name: Extract Images
     runs-on: ubuntu-26.04
     permissions:
       contents: read
@@ -64,7 +64,7 @@ jobs:
         github.event.pull_request.head.repo.full_name == github.repository
       }}
     needs: image-pull-extract
-    name: Image Pull - Pull Images
+    name: Pull Images
     runs-on: ${{ github.event.repository.name }}-runner
     permissions:
       contents: read
@@ -126,7 +126,7 @@ jobs:
           cache: false
           install: false
 
-      - name: Validate Talos configs
+      - name: Validate Talos Configs
         env:
           MISE_GITHUB_TOKEN: ${{ github.token }}
         run: mise run --tool "talosctl@${TALOS_VERSION}" --tool "github:mitsuhiko/minijinja@${MINIJINJA_VERSION}" //talos:validate
@@ -148,7 +148,7 @@ jobs:
           cache: false
           install: false
 
-      - name: Lint workflows
+      - name: Lint Workflows
         env:
           GH_TOKEN: ${{ github.token }}
           MISE_GITHUB_TOKEN: ${{ github.token }}
@@ -166,12 +166,7 @@ jobs:
     runs-on: ubuntu-26.04
     permissions: {}
     steps:
-      - name: Any jobs failed?
-        if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
-        run: exit 1
-
-      - name: All jobs passed or skipped?
-        if: ${{ !(contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) }}
+      - name: Check Results
         env:
           RESULTS: ${{ toJSON(needs.*.result) }}
-        run: echo "All jobs passed or skipped" && echo "$RESULTS"
+        run: jq -e 'all(.[]; . == "success" or . == "skipped")' <<< "$RESULTS"
