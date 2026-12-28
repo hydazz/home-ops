@@ -162,12 +162,6 @@ spec:
             RemoteIPHeader X-Forwarded-For
             RemoteIPInternalProxy 10.42.0.0/16
     persistence:
-      alex-nfs:
-        type: nfs
-        server: 192.168.42.20
-        path: /mnt/Fast/Alex
-        globalMounts:
-          - path: /var/www/html/data/alex/files
       config-file:
         type: configMap
         identifier: config
