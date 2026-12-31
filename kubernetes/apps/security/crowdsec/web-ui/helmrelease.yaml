@@ -72,6 +72,7 @@ spec:
               CONFIG_INSTANCE_METRICS_1_NAME: Agent
               CONFIG_INSTANCE_METRICS_1_URL: http://crowdsec-agent-service.security.svc.cluster.local:6060/metrics
               CONFIG_SERVER_PORT: &port 3000
+              CONFIG_STATISTICS_ENABLED: "true"
               CONFIG_UPDATES_ENABLED: "false"
             probes:
               liveness: &probes
