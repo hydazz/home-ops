@@ -7,7 +7,6 @@ components:
   - ../../components/alerts
   - ../../components/kopiur/secret
 resources:
-  - ./esphome/ks.yaml
   - ./home-assistant/ks.yaml
   - ./mosquitto/ks.yaml
   - ./namespace.yaml
