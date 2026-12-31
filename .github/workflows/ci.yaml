@@ -24,7 +24,7 @@ env:
   # renovate: datasource=custom.talos-factory depName=siderolabs/talos
   TALOS_VERSION: v1.15.0
   # renovate: datasource=github-releases depName=jdx/arbitre
-  ARBITRE_VERSION: v3.1.0
+  ARBITRE_VERSION: v3.3.0
 
 jobs:
   image-pull-extract:
